@@ -43,6 +43,7 @@ require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') }
 const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
+const ssl = { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' };
 
 if (!process.env.DATABASE_URL) {
   console.error('❌ Falta DATABASE_URL (revisá backend/.env)');
@@ -52,7 +53,7 @@ if (!process.env.DATABASE_URL) {
 const url = new URL(process.env.DATABASE_URL);
 const cs = 'postgresql://' + url.username + ':' + encodeURIComponent(decodeURIComponent(url.password))
   + '@' + url.hostname + ':' + (url.port || 5432) + (url.pathname || '/postgres');
-const pool = new Pool({ connectionString: cs, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 30000 });
+const pool = new Pool({ connectionString: cs, ssl, connectionTimeoutMillis: 30000 });
 
 const MIGRACIONES = [
   '001_esquema_inicial.sql',
@@ -78,7 +79,10 @@ const MIGRACIONES = [
   '021_resumen_asignaciones_dependencia.sql',
   '022_resumen_asignaciones_solo_bienes_activos.sql',
   '023_rpc_solicitudes_baja_autenticadas.sql',
-  '024_endurecimiento_seguridad_integridad.sql'
+  '024_endurecimiento_seguridad_integridad.sql',
+  '025_rol_consulta_inventario.sql',
+  '026_integridad_auditoria_y_edicion_segura.sql',
+  '027_endurecer_funciones_contexto.sql'
 ];
 
 // Tabla de registro. Se crea acá (no en una migración) para que el script
