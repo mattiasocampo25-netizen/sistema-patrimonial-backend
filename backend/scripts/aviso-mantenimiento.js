@@ -234,31 +234,6 @@ function main() {
         })]
       );
 
-      // Cada cierre de mejoras deja también un anuncio global en la campana.
-      // El changelog de app_config sirve para la pantalla de novedades; esta
-      // fila garantiza que todos los usuarios reciban el aviso institucional.
-      if (accion === 'cerrar' && (version || mejoras.length || mensaje)) {
-        const releaseId = 'release-' + (version || ahora.replace(/[^0-9]/g, '').slice(0, 14));
-        const releaseData = {
-          tipoRegistro: 'NOTIFICACION',
-          accion: 'anuncio',
-          usuarioDestino: 'TODOS',
-          alcance: 'TODOS',
-          titulo: 'Novedades de ' + (version ? 'la v' + version : 'la actualización'),
-          mensaje: mensaje || 'Se publicaron mejoras en el sistema.',
-          mejoras,
-          leido: false,
-          leidos: [],
-          fecha: ahora,
-          remitente: 'Sistema SIGEP',
-          grupo: releaseId
-        };
-        await c.query(
-          'INSERT INTO public.notificaciones (id, data) VALUES ($1, $2::jsonb) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()',
-          [releaseId, JSON.stringify(releaseData)]
-        );
-      }
-
       await c.query('COMMIT');
 
       const fin = await pool.query("SELECT en_mantenimiento, titulo, mensaje, mejoras, ultima_version, notas_version, actualizado_en FROM public.app_config WHERE id = 'global'");
