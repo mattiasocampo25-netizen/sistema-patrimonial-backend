@@ -52,6 +52,7 @@ require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') }
 const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
+const ssl = { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' };
 
 const TITULO_EN_CURSO = 'Estamos ejecutando mejoras de urgencia';
 const TITULO_FINALIZADO = 'Novedades de la ultima actualizacion';
@@ -149,7 +150,7 @@ function main() {
   const url = new URL(process.env.DATABASE_URL);
   const cs = 'postgresql://' + url.username + ':' + encodeURIComponent(decodeURIComponent(url.password))
     + '@' + url.hostname + ':' + (url.port || 5432) + (url.pathname || '/postgres');
-  const pool = new Pool({ connectionString: cs, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 30000 });
+  const pool = new Pool({ connectionString: cs, ssl, connectionTimeoutMillis: 30000 });
 
   // --- Parseo de argumentos ---------------------------------------------------
   const argv = process.argv.slice(2);
@@ -232,6 +233,31 @@ function main() {
           ...(version ? { ultima_version: version } : {})
         })]
       );
+
+      // Cada cierre de mejoras deja también un anuncio global en la campana.
+      // El changelog de app_config sirve para la pantalla de novedades; esta
+      // fila garantiza que todos los usuarios reciban el aviso institucional.
+      if (accion === 'cerrar' && (version || mejoras.length || mensaje)) {
+        const releaseId = 'release-' + (version || ahora.replace(/[^0-9]/g, '').slice(0, 14));
+        const releaseData = {
+          tipoRegistro: 'NOTIFICACION',
+          accion: 'anuncio',
+          usuarioDestino: 'TODOS',
+          alcance: 'TODOS',
+          titulo: 'Novedades de ' + (version ? 'la v' + version : 'la actualización'),
+          mensaje: mensaje || 'Se publicaron mejoras en el sistema.',
+          mejoras,
+          leido: false,
+          leidos: [],
+          fecha: ahora,
+          remitente: 'Sistema SIGEP',
+          grupo: releaseId
+        };
+        await c.query(
+          'INSERT INTO public.notificaciones (id, data) VALUES ($1, $2::jsonb) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()',
+          [releaseId, JSON.stringify(releaseData)]
+        );
+      }
 
       await c.query('COMMIT');
 
