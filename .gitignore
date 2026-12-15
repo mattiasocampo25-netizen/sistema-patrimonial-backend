@@ -62,6 +62,13 @@ pnpm-debug.log*
 coverage/
 .nyc_output/
 
+# --- Artefactos locales de auditoría y reportes ----------------------------
+# Respaldos y reportes pueden contener datos patrimoniales reales; no forman
+# parte del código fuente ni deben publicarse en Git.
+backups/
+outputs/
+.tmp-xlsx/
+
 # --- Sistema operativo / editores ------------------------------------------
 .DS_Store
 Thumbs.db

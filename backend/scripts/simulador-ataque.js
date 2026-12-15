@@ -45,6 +45,7 @@ try {
 
 const SUPABASE_URL = (process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
 const ANON_KEY = (process.env.VITE_SUPABASE_ANON_KEY || '').trim();
+const ssl = { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' };
 
 const argv = process.argv.slice(2);
 const solo = (argv.find(a => a.startsWith('--solo=')) || '').split('=')[1];
@@ -577,7 +578,7 @@ async function verificarIntegridad(antes) {
   const { Pool } = require('pg');
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  const pool = new Pool({ connectionString: url, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 20000 });
+  const pool = new Pool({ connectionString: url, ssl, connectionTimeoutMillis: 20000 });
   try {
     const despues = {};
     for (const t of Object.keys(antes)) {
@@ -595,7 +596,7 @@ async function tomarFoto() {
   const { Pool } = require('pg');
   const url = process.env.DATABASE_URL;
   if (!url) return null;
-  const pool = new Pool({ connectionString: url, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 20000 });
+  const pool = new Pool({ connectionString: url, ssl, connectionTimeoutMillis: 20000 });
   try {
     const foto = {};
     for (const t of ['bens', 'funcionarios', 'usuarios', 'auditoria', 'notificaciones', 'ubicaciones', 'dependencias', 'estructuras']) {

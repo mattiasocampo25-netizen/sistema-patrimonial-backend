@@ -32,7 +32,7 @@ describe('RLS: acotado por dependencia y permisos por rol', () => {
     Pool = pg.Pool;
     pool = new Pool({
       connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
+      ssl: { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' },
       connectionTimeoutMillis: 20000
     });
     try {

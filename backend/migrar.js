@@ -7,6 +7,7 @@ require('dotenv').config();
 
 const path = require('path');
 const { Pool } = require('pg');
+const ssl = { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' };
 
 let sqlite3;
 try {
@@ -35,9 +36,7 @@ if (!databaseUrl) {
 }
 const pool = new Pool({
   connectionString: databaseUrl,
-  ssl: {
-    rejectUnauthorized: false
-  }
+  ssl
 });
 
 const tablas = ['bens', 'fc10', 'fc11', 'fc04', 'estructuras', 'usuarios', 'auditoria'];

@@ -25,6 +25,7 @@ const path = require('path');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { Pool } = require('pg');
+const ssl = { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' };
 
 const USUARIO = process.argv[2];
 const CLAVE = process.argv[3] || ('Tmp-' + crypto.randomBytes(9).toString('base64url') + '-UNP');
@@ -42,7 +43,7 @@ if (!process.env.DATABASE_URL) {
 const url = new URL(process.env.DATABASE_URL);
 const cs = 'postgresql://' + url.username + ':' + encodeURIComponent(decodeURIComponent(url.password))
   + '@' + url.hostname + ':' + (url.port || 5432) + (url.pathname || '/postgres');
-const pool = new Pool({ connectionString: cs, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 20000 });
+const pool = new Pool({ connectionString: cs, ssl, connectionTimeoutMillis: 20000 });
 
 (async () => {
   const email = USUARIO.includes('@') ? USUARIO : USUARIO + '@' + DOMINIO;
