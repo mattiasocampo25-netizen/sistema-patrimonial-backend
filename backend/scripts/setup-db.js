@@ -82,7 +82,12 @@ const MIGRACIONES = [
   '024_endurecimiento_seguridad_integridad.sql',
   '025_rol_consulta_inventario.sql',
   '026_integridad_auditoria_y_edicion_segura.sql',
-  '027_endurecer_funciones_contexto.sql'
+  '027_endurecer_funciones_contexto.sql',
+  '028_optimizacion_consultas_panel.sql',
+  '029_resumen_inventario_precalculado.sql',
+  '030_rpc_total_inventario_dependencia.sql',
+  '031_vincular_correos_auth_perfiles.sql',
+  '032_cerrar_escritura_anon.sql'
 ];
 
 // Tabla de registro. Se crea acá (no en una migración) para que el script
