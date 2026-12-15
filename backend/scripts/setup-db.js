@@ -87,7 +87,8 @@ const MIGRACIONES = [
   '029_resumen_inventario_precalculado.sql',
   '030_rpc_total_inventario_dependencia.sql',
   '031_vincular_correos_auth_perfiles.sql',
-  '032_cerrar_escritura_anon.sql'
+  '032_cerrar_escritura_anon.sql',
+  '033_restringir_funciones_trigger.sql'
 ];
 
 // Tabla de registro. Se crea acá (no en una migración) para que el script
