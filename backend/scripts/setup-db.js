@@ -81,6 +81,7 @@ const MIGRACIONES = [
   '023_rpc_solicitudes_baja_autenticadas.sql',
   '024_endurecimiento_seguridad_integridad.sql',
   '025_rol_consulta_inventario.sql',
+  '025_consolidar_politicas_indices_rendimiento.sql',
   '026_integridad_auditoria_y_edicion_segura.sql',
   '027_endurecer_funciones_contexto.sql',
   '028_optimizacion_consultas_panel.sql',

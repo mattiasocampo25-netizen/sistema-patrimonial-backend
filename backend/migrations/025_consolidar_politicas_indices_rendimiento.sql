@@ -7,6 +7,7 @@ BEGIN;
 DROP POLICY IF EXISTS "Estructuras: cualquiera puede proponer una unidad" ON public.estructuras;
 DROP POLICY IF EXISTS "Estructuras: propuesta validada por autenticados" ON public.estructuras;
 
+DROP POLICY IF EXISTS "Estructuras: inserción validada" ON public.estructuras;
 CREATE POLICY "Estructuras: inserción validada" ON public.estructuras
   FOR INSERT TO authenticated
   WITH CHECK (
