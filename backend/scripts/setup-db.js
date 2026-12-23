@@ -90,7 +90,8 @@ const MIGRACIONES = [
   '032_cerrar_escritura_anon.sql',
   '033_restringir_funciones_trigger.sql',
   '034_normalizar_privilegio_edicion_bienes.sql',
-  '035_permitir_edicion_funcionarios_dependencia.sql'
+  '035_permitir_edicion_funcionarios_dependencia.sql',
+  '036_reconciliacion_seguridad_y_politicas.sql'
 ];
 
 // Tabla de registro. Se crea acá (no en una migración) para que el script
